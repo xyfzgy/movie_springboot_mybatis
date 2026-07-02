@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.springboot.mapper.MovieMapper">
+
+    <select id="selectOne" resultType="com.example.springboot.entity.Movie">
+        select * from movie where name = #{name}
+    </select>
+
+    <delete id="deleteByName" parameterType="java.lang.String">
+        delete from movie where name = #{name}
+    </delete>
+
+    <update id="update" parameterType="com.example.springboot.entity.Movie">
+        update movie set type = #{type}, start_time = #{startTime}, price = #{price}, img = #{img}, introduction = #{introduction}, hall_id = #{hallId}, `count` = #{count}, score = #{score}, score_grade1 = #{scoreGrade1}, score_grade2 = #{scoreGrade2}, score_grade3 = #{scoreGrade3}, score_grade4 = #{scoreGrade4}, score_grade5 = #{scoreGrade5} where name = #{name}
+    </update>
+
+    <select id="selectTop5ByCount" resultType="com.example.springboot.entity.Movie">
+        select * from movie order by `count` desc limit 5
+    </select>
+
+    <update id="updateCount" parameterType="java.lang.Integer">
+        update movie set `count` = `count` + 1 where id = #{id}
+    </update>
+</mapper>

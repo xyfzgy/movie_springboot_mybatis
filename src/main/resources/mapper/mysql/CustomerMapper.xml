@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.springboot.mapper.CustomerMapper">
+
+    <select id="selectOne" resultType="com.example.springboot.entity.Customer">
+        select * from customer where name = #{name}
+    </select>
+
+    <delete id="deleteByName" parameterType="java.lang.String">
+        delete from customer where name = #{name}
+    </delete>
+
+    <update id="update" parameterType="com.example.springboot.entity.Customer">
+        update customer set password = #{password}, introduction = #{introduction}, age = #{age} where name = #{name}
+    </update>
+</mapper>
